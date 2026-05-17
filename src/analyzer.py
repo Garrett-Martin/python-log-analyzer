@@ -49,21 +49,63 @@ def count_failed_logins(log_lines):
     return failed_counts
 
 
-lines = read_log_file("../sample_logs/sample_log.txt")
-counts = count_failed_logins(lines)
-print(counts)
+
+def get_suspicious_ips(failed_counts, threshold):
+    """
+    Returns a list of IP addresses that have failed login attempts
+    at or above the given threshold.
+    """
+    suspicious = []
+    for ip, count in failed_counts.items():
+        if count >= threshold:
+            suspicious.append(ip)
+    return suspicious
 
 
 
-#def get_suspicious_ips(failed_counts, threshold):
+def build_report(failed_counts, suspicious_ips):
+    """
+    Builds the report as a list of strings (lines).
+    This makes it easy to both print and save to a file.
+    """
 
+    report_lines = []
 
+    report_lines.append("=" * 45)
+    report_lines.append("Log Analysis Report")
+    report_lines.append("=" *45)
+    report_lines.append("")
 
+    report_lines.append("Failed Login Attempts by IP Address:")
+    report_lines.append("-" * 45)
 
+    if not failed_counts:
+        report_lines.append("No failed login attempts found.")
+    else:
+        #sort by number of failures
+        sorted_ips = sorted(failed_counts.items(), key=lambda x[1], reverse=True)
+        for ip, count in sorted_ips:
+            flag = ""
+            if ip in suspicious_ips:
+                flag = "   <---SUSPICIOUS"
+            report_lines.append(f" {ip:20} {count} failed attempts{flag}")
 
+    report_lines.append("")
+    report_lines.append(f"Threshold for suspicious activity: {FAILED_LOGIN_THRESHOLD}+ failures")
+    report_lines.append("")
 
-#def build_report(failed_counts, suspicious_ips):
+    if suspicious_ips:
+        report_lines.append("Flagged Suspicious IPs:")
+        report_lines.append("-" * 45)
+        for ip in suspicious_ips:
+            report_lines.append(f" {ip} ({failed_counts[ip]}) failures")
+    else:
+        report_lines.append("No suspicious IPs detected.")
 
+    report_lines.append("")
+    report_lines.append("=" * 45)
+
+    return report_lines
 
 
 

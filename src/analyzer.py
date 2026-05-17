@@ -30,21 +30,20 @@ def count_failed_logins(log_lines):
     failed_counts = {}
 
     for line in log_lines:
-        if "FAILED LOGIN" in line:
+        if "event=LOGIN_FAILED" in line:
             #split by spaces and look for the part that starts with ip=
             parts = line.split()
             ip_address = None
 
             for part in parts:
-                if part.startswith("ip="):
+                if part.startswith("src_ip="):
                     ip_address = part.split("=")[1]
                     break
 
             if ip_address:
-                if ip_address in failed_counts:
-                    failed_counts[ip_address] += 1
-                else:
-                    failed_counts[ip_address] = 1
+                failed_counts[ip_address] = (
+                    failed_counts.get(ip_address, 0) + 1
+                )
 
     return failed_counts
 

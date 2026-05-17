@@ -1,0 +1,30 @@
+2026-05-15T08:10:02Z host=web-01 service=auth event=LOGIN_SUCCESS user=gmartin src_ip=192.168.1.20 auth_method=password session_id=sess-1042
+2026-05-15T08:12:44Z host=ssh-01 service=sshd event=LOGIN_FAILED user=admin src_ip=192.168.1.45 reason=bad_password
+2026-05-15T08:13:01Z host=web-01 service=auth event=LOGIN_SUCCESS user=jsmith src_ip=192.168.1.22 auth_method=password session_id=sess-1043
+2026-05-15T08:13:22Z host=ssh-01 service=sshd event=LOGIN_FAILED user=root src_ip=10.0.0.8 reason=invalid_user
+2026-05-15T08:14:05Z host=ssh-01 service=sshd event=LOGIN_FAILED user=admin src_ip=192.168.1.45 reason=bad_password
+2026-05-15T08:14:31Z host=web-01 service=auth event=LOGIN_SUCCESS user=gmartin src_ip=192.168.1.20 auth_method=password session_id=sess-1044
+2026-05-15T08:15:17Z host=ssh-01 service=sshd event=LOGIN_FAILED user=guest src_ip=10.0.0.8 reason=invalid_user
+2026-05-15T08:15:45Z host=ssh-01 service=sshd event=LOGIN_FAILED user=admin src_ip=192.168.1.45 reason=bad_password
+2026-05-15T08:16:02Z host=ssh-01 service=sshd event=LOGIN_FAILED user=root src_ip=10.0.0.8 reason=invalid_user
+2026-05-15T08:16:33Z host=web-01 service=auth event=LOGIN_SUCCESS user=mwilliams src_ip=192.168.1.30 auth_method=password session_id=sess-1045
+2026-05-15T08:17:11Z host=ssh-01 service=sshd event=LOGIN_FAILED user=admin src_ip=192.168.1.45 reason=bad_password
+2026-05-15T08:17:44Z host=vpn-01 service=vpn event=LOGIN_FAILED user=user src_ip=172.16.0.5 reason=bad_password
+2026-05-15T08:18:02Z host=ssh-01 service=sshd event=LOGIN_FAILED user=root src_ip=10.0.0.8 reason=invalid_user
+2026-05-15T08:18:30Z host=ssh-01 service=sshd event=LOGIN_FAILED user=admin src_ip=192.168.1.45 reason=bad_password
+2026-05-15T08:19:01Z host=web-01 service=auth event=LOGIN_SUCCESS user=gmartin src_ip=192.168.1.20 auth_method=password session_id=sess-1046
+2026-05-15T08:19:22Z host=ssh-01 service=sshd event=LOGIN_FAILED user=root src_ip=10.0.0.8 reason=invalid_user
+2026-05-15T08:19:55Z host=vpn-01 service=vpn event=LOGIN_FAILED user=guest src_ip=172.16.0.5 reason=bad_password
+2026-05-15T08:20:10Z host=ssh-01 service=sshd event=LOGIN_FAILED user=admin src_ip=192.168.1.45 reason=bad_password
+2026-05-15T08:20:44Z host=ssh-01 service=sshd event=LOGIN_FAILED user=root src_ip=10.0.0.8 reason=invalid_user
+2026-05-15T08:21:03Z host=web-01 service=auth event=LOGIN_SUCCESS user=jsmith src_ip=192.168.1.22 auth_method=password session_id=sess-1047
+2026-05-15T08:21:30Z host=ssh-01 service=sshd event=LOGIN_FAILED user=admin src_ip=192.168.1.45 reason=bad_password
+2026-05-15T08:22:01Z host=ssh-01 service=sshd event=LOGIN_FAILED user=root src_ip=10.0.0.8 reason=invalid_user
+2026-05-15T08:22:19Z host=web-01 service=auth event=LOGIN_SUCCESS user=mwilliams src_ip=192.168.1.30 auth_method=password session_id=sess-1048
+2026-05-15T08:22:45Z host=vpn-01 service=vpn event=LOGIN_FAILED user=user src_ip=172.16.0.5 reason=bad_password
+2026-05-15T08:23:10Z host=ssh-01 service=sshd event=LOGIN_FAILED user=admin src_ip=10.0.0.8 reason=bad_password
+2026-05-15T08:23:40Z host=web-01 service=auth event=LOGIN_SUCCESS user=gmartin src_ip=192.168.1.20 auth_method=password session_id=sess-1049
+2026-05-15T08:24:05Z host=ssh-01 service=sshd event=LOGIN_FAILED user=root src_ip=10.0.0.8 reason=invalid_user
+2026-05-15T08:24:30Z host=ssh-01 service=sshd event=LOGIN_FAILED user=admin src_ip=192.168.1.45 reason=bad_password
+2026-05-15T08:25:00Z host=web-01 service=auth event=LOGIN_SUCCESS user=jsmith src_ip=192.168.1.22 auth_method=password session_id=sess-1050
+2026-05-15T08:25:20Z host=ssh-01 service=sshd event=LOGIN_FAILED user=guest src_ip=10.0.0.8 reason=invalid_user

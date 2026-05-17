@@ -31,7 +31,7 @@ def count_failed_logins(log_lines):
 
     for line in log_lines:
         if "event=LOGIN_FAILED" in line:
-            #split by spaces and look for the part that starts with ip=
+            #Split by spaces and look for the part that starts with src_ip=
             parts = line.split()
             ip_address = None
 
@@ -81,7 +81,7 @@ def build_report(failed_counts, suspicious_ips):
     if not failed_counts:
         report_lines.append("No failed login attempts found.")
     else:
-        #sort by number of failures
+        #Sort by number of failures
         sorted_ips = sorted(
             failed_counts.items(),
             key=lambda x: x[1],
@@ -126,7 +126,7 @@ def save_report(report_lines, output_file):
 
 
 def main():
-    log_file = "sample_log.txt"
+    log_file = "../sample_logs/sample_log.txt"
     output_file = "report.txt"
 
     print(f"Reading log file: {log_file}")
@@ -148,7 +148,7 @@ def main():
     #Find suspicious IPs
     suspicious_ips = get_suspicious_ips(failed_counts, FAILED_LOGIN_THRESHOLD)
 
-    #print to terminal
+    #Print to terminal
     report_lines = build_report(failed_counts, suspicious_ips)
     print("")
     for line in report_lines:
